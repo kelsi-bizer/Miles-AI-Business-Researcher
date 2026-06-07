@@ -1,0 +1,102 @@
+{
+  "entities": {
+    "user": {
+      "title": "User",
+      "description": "App user information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "createdAt"]
+    },
+    "research": {
+      "title": "Business Research",
+      "description": "Research results for a business with session analytics",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "businessName": { "type": "string" },
+        "location": { "type": "string" },
+        "findings": { "type": "string" },
+        "stage": { "type": "string" },
+        "whatIsWorking": { "type": "array", "items": { "type": "string" } },
+        "whatIsNotWorking": { "type": "array", "items": { "type": "string" } },
+        "top3Fixes": { "type": "array", "items": { "type": "string" } },
+        "sources": { 
+          "type": "array", 
+          "items": { 
+            "type": "object", 
+            "properties": {
+              "name": { "type": "string" },
+              "details": { "type": "string" },
+              "type": { "type": "string", "enum": ["web", "social", "state", "reviews", "other"] }
+            }
+          } 
+        },
+        "sessionMetadata": {
+          "type": "object",
+          "properties": {
+            "sessionId": { "type": "string" },
+            "referrer": { "type": "string" },
+            "userAgent": { "type": "string" },
+            "ip": { "type": "string" },
+            "city": { "type": "string" },
+            "region": { "type": "string" },
+            "country": { "type": "string" }
+          }
+        },
+        "didContinue": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessName", "findings", "createdAt", "didContinue"]
+    },
+    "chatMessage": {
+      "title": "Chat Message",
+      "description": "Message in a research session",
+      "type": "object",
+      "properties": {
+        "researchId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "content": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["researchId", "role", "content", "createdAt"]
+    },
+    "roadmapCard": {
+      "title": "Roadmap Card",
+      "description": "Card for the product roadmap",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "status": { "type": "string" },
+        "description": { "type": "string" },
+        "iconName": { "type": "string" },
+        "order": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "status", "description", "order"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "user",
+      "description": "User profiles"
+    },
+    "/researches/{researchId}": {
+      "schema": "research",
+      "description": "Research sessions"
+    },
+    "/researches/{researchId}/messages/{messageId}": {
+      "schema": "chatMessage",
+      "description": "Messages within a research session"
+    },
+    "/roadmapCards/{cardId}": {
+      "schema": "roadmapCard",
+      "description": "Product roadmap entries"
+    }
+  }
+}
